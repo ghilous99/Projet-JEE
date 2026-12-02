@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zookeeper
+  namespace: philo
+  labels: { app: zookeeper }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: zookeeper } }
+  template:
+    metadata: { labels: { app: zookeeper } }
+    spec:
+      containers:
+        - name: zookeeper
+          image: zookeeper:3.9.3
+          ports: [{ containerPort: 2181 }]
+          env:
+            - { name: ZOO_4LW_COMMANDS_WHITELIST, value: "ruok,stat,mntr" }
+          readinessProbe:
+            exec: { command: ["sh", "-c", "echo ruok | nc -w 2 localhost 2181 | grep imok"] }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 384Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: zookeeper
+  namespace: philo
+spec:
+  selector: { app: zookeeper }
+  ports: [{ port: 2181, targetPort: 2181 }]

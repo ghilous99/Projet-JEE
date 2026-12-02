@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: supervisor-service
+server:
+  port: ${PORT:8090}
+supervisor:
+  forks: ${FORKS:5}
+  critical-latency-ms: ${CRITICAL_LATENCY_MS:2}
+management:
+  endpoints.web.exposure.include: health,info,prometheus,metrics
+  endpoint.health.probes.enabled: true

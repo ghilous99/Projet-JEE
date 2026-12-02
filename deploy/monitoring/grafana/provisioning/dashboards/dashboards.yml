@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: philosophes
+    folder: Philosophes
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

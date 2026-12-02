@@ -1,0 +1,5 @@
+spring.main.banner-mode: off
+management.endpoints.web.exposure.include: health,prometheus
+logging.level:
+  root: WARN
+  fr.philo: WARN

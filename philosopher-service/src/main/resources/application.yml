@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: philosopher-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+server:
+  port: ${PORT:8100}
+philo:
+  id: ${PHILO_ID:-1}
+  count: ${PHILO_COUNT:5}
+  mode: ${PHILO_MODE:GATE}
+  meals: ${PHILO_MEALS:0}
+  events: ${EVENTS:http}
+  monitor-url: ${MONITOR_URL:http://localhost:8080}
+  supervisor-url: ${SUPERVISOR_URL:http://localhost:8090}
+  peer-url: ${PEER_URL:http://localhost:{port}}
+  peer-base-port: ${PEER_BASE_PORT:8100}
+  zookeeper: ${ZOOKEEPER:localhost:2181}
+  workers: ${WORKERS:}
+  state-dir: ${STATE_DIR:}
+management:
+  endpoints.web.exposure.include: health,info,prometheus,metrics
+  endpoint.health.probes.enabled: true
+logging:
+  level:
+    org.apache.kafka: WARN
+    org.apache.zookeeper: WARN
+    org.apache.curator: WARN

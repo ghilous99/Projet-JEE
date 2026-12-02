@@ -1,0 +1,16 @@
+x-course: &course
+  PHILO_THINKMINMS: 0
+  PHILO_THINKMAXMS: 20
+  PHILO_EATMINMS: 50
+  PHILO_EATMAXMS: 100
+  PHILO_POLLMS: 10
+
+services:
+  supervisor:
+    environment:
+      CRITICAL_LATENCY_MS: 20
+  philosopher-0: { environment: *course }
+  philosopher-1: { environment: *course }
+  philosopher-2: { environment: *course }
+  philosopher-3: { environment: *course }
+  philosopher-4: { environment: *course }

@@ -1,0 +1,26 @@
+groups:
+  - name: philosophes
+    rules:
+      - alert: ViolationExclusionMutuelle
+        expr: philo_violations > 0
+        labels: { severity: critical }
+        annotations:
+          summary: "Une fourchette a servi à deux repas simultanés"
+      - alert: InterblocageSuspecte
+        expr: philo_deadlock_suspected == 1
+        for: 10s
+        labels: { severity: critical }
+        annotations:
+          summary: "Des philosophes attendent et plus personne ne mange"
+      - alert: PhilosopheInjoignable
+        expr: up{job="philosophers"} == 0
+        for: 15s
+        labels: { severity: warning }
+        annotations:
+          summary: "Le philosophe {{ $labels.instance }} ne répond plus"
+      - alert: PlusAucunRepas
+        expr: sum(rate(philo_meals_total[1m])) == 0
+        for: 30s
+        labels: { severity: warning }
+        annotations:
+          summary: "Aucun repas depuis 30 s (blocage ou famine générale)"

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: philo-config
+  namespace: philo
+data:
+  PHILO_MODE: "TOKEN"
+  PHILO_COUNT: "5"
+  EVENTS: "kafka"
+  KAFKA_BOOTSTRAP: "kafka:9092"
+  KAFKA_ENABLED: "true"
+  ZOOKEEPER: "zookeeper:2181"
+  MONITOR_URL: "http://monitor:8080"
+  SUPERVISOR_URL: "http://supervisor:8080"
+  PEER_URL: "http://philosopher-{id}.philosopher:8080"
+  STATE_DIR: "/state"
+  LOGGING_STRUCTURED_FORMAT_CONSOLE: "ecs"
