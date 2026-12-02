@@ -27,7 +27,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <curator.version>5.7.1</curator.version>
+        <curator.version>5.9.0</curator.version>
         <resilience4j.version>2.2.0</resilience4j.version>
     </properties>
 
