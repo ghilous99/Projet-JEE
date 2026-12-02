@@ -28,12 +28,12 @@ jobs:
         run: mvn -B verify -Pdocker
       - name: Rapports de tests
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapports-de-tests
           path: "**/target/*-reports/"
       - name: Jars exécutables
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jars
           path: "*/target/*-exec.jar"
