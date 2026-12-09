@@ -1,10 +1,10 @@
-FROM eclipse-temurin:21-jre AS extract
+FROM eclipse-temurin:25-jre AS extract
 ARG MODULE
 WORKDIR /build
 COPY ${MODULE}/target/${MODULE}-exec.jar app.jar
 RUN java -Djarmode=tools -jar app.jar extract --layers --launcher --destination extracted
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 LABEL org.opencontainers.image.source="https://github.com/OWNER/philosophes"
 RUN groupadd -r -g 1001 app && useradd -r -u 1001 -g app app \
  && mkdir /state && chown app:app /state
